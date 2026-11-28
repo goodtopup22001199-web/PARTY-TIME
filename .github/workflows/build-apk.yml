@@ -20,11 +20,24 @@ jobs:
       - name: Generate Android files
         run: flutter create --platforms=android --project-name party_time .
 
-      - name: Add Firebase configuration
-        run: cp google-services.json android/app/google-services.json
-
       - name: Install dependencies
         run: flutter pub get
+
+      - name: Verify Firebase configuration
+        run: |
+          test -f google-services.json
+          python3 - <<'PY'
+          import json
+          with open('google-services.json') as f:
+              config = json.load(f)
+          assert config.get('project_info')
+          assert config.get('client')
+          print('Firebase JSON structure verified')
+          PY
+
+      - name: Add Firebase configuration
+        run: |
+          cp google-services.json android/app/google-services.json
 
       - name: Build APK
         env:
@@ -33,6 +46,14 @@ jobs:
           FIREBASE_SENDER_ID: ${{ secrets.FIREBASE_SENDER_ID }}
           FIREBASE_PROJECT_ID: ${{ secrets.FIREBASE_PROJECT_ID }}
         run: |
+          test -n "$FIREBASE_API_KEY"
+          test -n "$FIREBASE_APP_ID"
+          test -n "$FIREBASE_SENDER_ID"
+          test -n "$FIREBASE_PROJECT_ID"
+
+          flutter clean
+          flutter pub get
+
           flutter build apk --debug \
             --dart-define=FIREBASE_API_KEY="$FIREBASE_API_KEY" \
             --dart-define=FIREBASE_APP_ID="$FIREBASE_APP_ID" \
