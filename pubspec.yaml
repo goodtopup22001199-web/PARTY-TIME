@@ -10,4 +10,15 @@ dependencies:
 flutter:
   uses-material-design: true
   assets:
-    - assets/
+        - logo.png
+    - avatar.jpg
+    - dragon_tiger.jpg
+    - gift_0.jpg
+    - gift_1.jpg
+    - gift_2.jpg
+    - gift_3.jpg
+    - gift_4.jpg
+    - gift_5.jpg
+    - gift_6.jpg
+    - gift_7.jpg
+    - gift_8.jpg
