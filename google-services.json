@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "909712875021",
+    "project_id": "party-time-46cb9",
+    "storage_bucket": "party-time-46cb9.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:909712875021:android:3dedecfa128c2234353f44",
+        "android_client_info": {
+          "package_name": "com.example.party_time"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCXtWSMactEkwvEbmSI3hlQkfNE9wPOlrg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
